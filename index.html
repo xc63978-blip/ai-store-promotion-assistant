@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 門市促銷資訊助理</title>
+<style>
+:root{--ink:#202b26;--muted:#718078;--green:#176b50;--mint:#eaf5ef;--line:#e5ebe7;--bg:#f5f8f6;--white:#fff;--amber:#fff3d8;--red:#fff0ee;--shadow:0 12px 32px rgba(24,55,41,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif}
+header{background:#fff;border-bottom:1px solid var(--line);padding:17px 28px;display:flex;align-items:center;justify-content:space-between;gap:15px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:var(--green);color:white;display:grid;place-items:center;font-size:22px}.brand h1{font-size:17px;margin:0 0 3px}.brand p{font-size:12px;color:var(--muted);margin:0}
+.pill{font-size:12px;color:var(--green);background:var(--mint);padding:7px 11px;border-radius:99px;font-weight:700}
+main{max-width:1120px;margin:30px auto;padding:0 22px 60px}.hero{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:22px}.eyebrow{color:var(--green);font-size:12px;font-weight:800;letter-spacing:1.5px}.hero h2{font-size:29px;margin:7px 0}.hero p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}.btn{border:0;border-radius:11px;padding:11px 16px;background:var(--green);color:white;font-weight:700;cursor:pointer;font-size:14px}.btn:hover{filter:brightness(.94)}.btn.secondary{background:#eef4f0;color:var(--green)}.btn.small{padding:7px 10px;font-size:12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.stat,.panel{background:#fff;border:1px solid var(--line);border-radius:17px;box-shadow:var(--shadow)}.stat{padding:17px 19px}.stat span{font-size:12px;color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:5px}.layout{display:grid;grid-template-columns:1.45fr .85fr;gap:18px}.panel{padding:20px}.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:15px}.panel h3{margin:0;font-size:17px}.sub{font-size:12px;color:var(--muted);margin-top:5px}.searchrow{display:flex;gap:9px;margin-bottom:13px}.searchrow input{flex:1}.field,input,select,textarea{width:100%;border:1px solid #dce5df;border-radius:10px;padding:11px 12px;font:inherit;font-size:14px;background:white;color:var(--ink);outline:none}.field:focus,input:focus,select:focus,textarea:focus{border-color:#72a88f;box-shadow:0 0 0 3px #e7f3ec}.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}.filter{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 11px;font-size:12px;color:var(--muted);cursor:pointer}.filter.active{background:var(--mint);border-color:#b9d9c7;color:var(--green);font-weight:700}.activity{border:1px solid var(--line);border-radius:13px;padding:14px;margin-bottom:10px}.activity-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.activity h4{margin:0 0 5px;font-size:15px}.activity p{margin:5px 0;color:var(--muted);font-size:13px;line-height:1.5}.tag{font-size:11px;padding:5px 8px;border-radius:99px;white-space:nowrap;background:var(--mint);color:var(--green)}.tag.expired{background:var(--red);color:#a64b40}.tag.soon{background:var(--amber);color:#966512}.activity-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;font-size:11px;color:var(--muted)}.actions{display:flex;gap:6px}.textbtn{border:0;background:transparent;color:var(--green);font-weight:700;cursor:pointer;font-size:12px;padding:4px}.textbtn.del{color:#b45a50}.empty{text-align:center;color:var(--muted);padding:32px 10px;font-size:13px}.assistant{background:linear-gradient(145deg,#f1f8f3,#fff);border:1px solid #dcebe1;border-radius:14px;padding:15px}.assistant-title{display:flex;gap:9px;align-items:center;font-weight:800;font-size:14px}.boticon{width:32px;height:32px;border-radius:10px;background:var(--green);color:white;display:grid;place-items:center}.assistant p{font-size:12px;color:var(--muted);line-height:1.6}.chatbox{height:240px;overflow:auto;background:white;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}.msg{font-size:13px;line-height:1.6;padding:9px 11px;border-radius:11px;margin-bottom:9px;max-width:95%;white-space:pre-wrap}.msg.bot{background:#eff6f1}.msg.user{background:#eaf0ff;margin-left:auto}.chatinput{display:flex;gap:7px}.chatinput input{min-width:0}.hint{font-size:11px;color:var(--muted);margin-top:10px;line-height:1.5}.overlay{position:fixed;inset:0;background:#12251dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal{background:white;width:min(520px,100%);border-radius:18px;padding:22px;max-height:92vh;overflow:auto}.modal h3{margin:0 0 16px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.formrow{margin-bottom:12px}.formrow label{display:block;font-size:12px;font-weight:700;margin-bottom:6px}.formrow.full{grid-column:1/-1}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.notice{font-size:11px;color:var(--muted);margin-top:18px;text-align:center}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:23px}header{padding:13px 16px}main{padding:0 14px 40px;margin-top:22px}}
+@media(max-width:480px){.formgrid{grid-template-columns:1fr}.formrow.full{grid-column:auto}.stats{grid-template-columns:repeat(3,1fr)}.stat span{font-size:10px}.stat strong{font-size:20px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">✦</div><div><h1>AI 門市促銷資訊助理</h1><p>STORE PROMOTION ASSISTANT</p></div></div>
+  <div class="pill">示範原型 · 測試資料</div>
+</header>
+<main>
+  <section class="hero">
+    <div><div class="eyebrow">STORE PROMOTION HUB</div><h2>促銷活動，一眼掌握。</h2><p>集中管理門市優惠資訊，讓第一線員工更快找到正確活動。</p></div>
+    <button class="btn" onclick="openModal()">＋ 新增活動</button>
+  </section>
+  <section class="stats">
+    <div class="stat"><span>全部活動</span><strong id="totalCount">0</strong></div>
+    <div class="stat"><span>目前有效</span><strong id="activeCount">0</strong></div>
+    <div class="stat"><span>已失效</span><strong id="expiredCount">0</strong></div>
+  </section>
+  <div class="layout">
+    <section class="panel">
+      <div class="panel-head"><div><h3>促銷活動總覽</h3><div class="sub">可新增、搜尋及管理測試活動</div></div><span class="tag">活動資料庫</span></div>
+      <div class="searchrow"><input id="searchInput" placeholder="搜尋商品、活動名稱或優惠內容…" oninput="render()"><button class="btn secondary" onclick="document.getElementById('searchInput').value='';render()">清除</button></div>
+      <div class="filters">
+        <button class="filter active" data-filter="all" onclick="setFilter('all')">全部</button>
+        <button class="filter" data-filter="active" onclick="setFilter('active')">有效活動</button>
+        <button class="filter" data-filter="expired" onclick="setFilter('expired')">已失效</button>
+      </div>
+      <div id="activityList"></div>
+    </section>
+    <aside class="panel">
+      <div class="panel-head"><div><h3>促銷小幫手</h3><div class="sub">用日常語言查詢活動</div></div></div>
+      <div class="assistant">
+        <div class="assistant-title"><div class="boticon">✦</div>活動查詢助理</div>
+        <p>可以問我：「會員有什麼優惠？」或「洗髮精有折扣嗎？」我會依照目前活動資料整理答案。</p>
+        <div class="chatbox" id="chatbox"><div class="msg bot">你好！我可以幫你查詢目前有效的促銷活動。請輸入商品名稱、活動類型或優惠關鍵字。</div></div>
+        <div class="chatinput"><input id="question" placeholder="輸入你的問題…" onkeydown="if(event.key==='Enter')ask()"><button class="btn" onclick="ask()">詢問</button></div>
+        <div class="hint">目前為免 API 示範問答：依活動資料進行關鍵字比對，並非連接外部生成式 AI。</div>
+      </div>
+      <div class="hint">小提醒：若公告內容不清楚，請以公司正式公告及主管確認為準。本頁使用虛構資料，不代表任何真實門市優惠。</div>
+    </aside>
+  </div>
+  <div class="notice">AI 門市促銷資訊助理｜人工智慧概論期末專題原型</div>
+</main>
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <h3 id="modalTitle">新增促銷活動</h3>
+    <form id="activityForm" onsubmit="saveActivity(event)">
+      <input type="hidden" id="editId">
+      <div class="formgrid">
+        <div class="formrow full"><label>活動名稱 *</label><input id="name" required placeholder="例如：會員滿額折抵"></div>
+        <div class="formrow"><label>商品／適用範圍 *</label><input id="product" required placeholder="例如：全館商品"></div>
+        <div class="formrow"><label>活動分類</label><select id="category"><option>會員優惠</option><option>商品折扣</option><option>滿額贈</option><option>加價購</option><option>其他活動</option></select></div>
+        <div class="formrow full"><label>優惠內容 *</label><textarea id="offer" rows="3" required placeholder="例如：單筆消費滿 1,000 元現折 100 元"></textarea></div>
+        <div class="formrow"><label>開始日期 *</label><input id="start" type="date" required></div>
+        <div class="formrow"><label>結束日期 *</label><input id="end" type="date" required></div>
+        <div class="formrow full"><label>備註（選填）</label><input id="note" placeholder="例如：部分商品不適用"></div>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">取消</button><button class="btn" type="submit">儲存活動</button></div>
+    </form>
+  </div>
+</div>
+<script>
+const STORAGE_KEY='store_promo_assistant_v1';
+const today=new Date(); today.setHours(0,0,0,0);
+const dateOffset=(n)=>{const d=new Date(today);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const seed=[
+{id:1,name:'會員滿額折抵',product:'全館指定商品',category:'會員優惠',offer:'單筆消費滿 1,000 元現折 100 元。',start:dateOffset(-4),end:dateOffset(8),note:'結帳時請確認會員資格。'},
+{id:2,name:'洗沐用品指定品項優惠',product:'洗髮精、沐浴乳',category:'商品折扣',offer:'指定品項任選兩件 8 折。',start:dateOffset(-2),end:dateOffset(5),note:'以活動商品標示為準。'},
+{id:3,name:'居家清潔滿額贈',product:'居家清潔用品',category:'滿額贈',offer:'購買居家清潔用品滿 699 元，贈送小禮品一份。',start:dateOffset(-20),end:dateOffset(-2),note:'贈品數量有限，送完為止。'}
+];
+let activities=loadData(), filter='all';
+function loadData(){try{const raw=localStorage.getItem(STORAGE_KEY);return raw?JSON.parse(raw):seed}catch(e){return seed}}
+function persist(){localStorage.setItem(STORAGE_KEY,JSON.stringify(activities))}
+function status(a){return a.end<dateOffset(0)?'expired':a.start>dateOffset(0)?'soon':'active'}
+function fmt(d){return d.replaceAll('-','/')}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const q=document.getElementById('searchInput').value.trim().toLowerCase();
+ const active=activities.filter(a=>status(a)==='active').length, expired=activities.filter(a=>status(a)==='expired').length;
+ document.getElementById('totalCount').textContent=activities.length;document.getElementById('activeCount').textContent=active;document.getElementById('expiredCount').textContent=expired;
+ const list=activities.filter(a=>(filter==='all'||status(a)===filter)&&[a.name,a.product,a.category,a.offer,a.note].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.start.localeCompare(b.start));
+ document.getElementById('activityList').innerHTML=list.length?list.map(a=>{const s=status(a),label=s==='active'?'有效中':s==='expired'?'已失效':'尚未開始';return `<article class="activity"><div class="activity-top"><div><h4>${escapeHTML(a.name)}</h4><p>${escapeHTML(a.product)} · ${escapeHTML(a.category)}</p></div><span class="tag ${s}">${label}</span></div><p><b>優惠內容：</b>${escapeHTML(a.offer)}</p>${a.note?`<p><b>備註：</b>${escapeHTML(a.note)}</p>`:''}<div class="activity-foot"><span>活動期間：${fmt(a.start)}－${fmt(a.end)}</span><div class="actions"><button class="textbtn" onclick="editActivity(${a.id})">編輯</button><button class="textbtn del" onclick="deleteActivity(${a.id})">刪除</button></div></div></article>`}).join(''):'<div class="empty">找不到符合條件的活動。<br>可以換個關鍵字，或新增一筆活動。</div>';
+ document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===filter));
+}
+function setFilter(f){filter=f;render()}
+function openModal(a){document.getElementById('activityForm').reset();document.getElementById('editId').value=a?.id??'';document.getElementById('modalTitle').textContent=a?'編輯促銷活動':'新增促銷活動';if(a){['name','product','category','offer','start','end','note'].forEach(k=>document.getElementById(k).value=a[k]||'')}else{document.getElementById('start').value=dateOffset(0);document.getElementById('end').value=dateOffset(7)}document.getElementById('overlay').style.display='flex'}
+function closeModal(){document.getElementById('overlay').style.display='none'}
+function saveActivity(e){e.preventDefault();const id=document.getElementById('editId').value;const a={id:id?Number(id):Date.now(),name:document.getElementById('name').value.trim(),product:document.getElementById('product').value.trim(),category:document.getElementById('category').value,offer:document.getElementById('offer').value.trim(),start:document.getElementById('start').value,end:document.getElementById('end').value,note:document.getElementById('note').value.trim()};if(a.end<a.start){alert('結束日期不能早於開始日期。');return}if(id)activities=activities.map(x=>x.id===Number(id)?a:x);else activities.unshift(a);persist();closeModal();render()}
+function editActivity(id){const a=activities.find(x=>x.id===id);if(a)openModal(a)}
+function deleteActivity(id){if(confirm('確定要刪除這筆活動嗎？')){activities=activities.filter(a=>a.id!==id);persist();render()}}
+function addMsg(text,who){const box=document.getElementById('chatbox');const div=document.createElement('div');div.className='msg '+who;div.textContent=text;box.appendChild(div);box.scrollTop=box.scrollHeight}
+function ask(){const input=document.getElementById('question'),q=input.value.trim();if(!q)return;addMsg(q,'user');input.value='';const active=activities.filter(a=>status(a)==='active');const terms=q.toLowerCase().replace(/[？?！，。,.]/g,' ').split(/\s+/).filter(x=>x.length>1&&!['有什麼','優惠','活動','請問','目前','現在','可以','查詢','有沒有','嗎','哪些'].includes(x));let matches=active.filter(a=>terms.some(t=>[a.name,a.product,a.category,a.offer,a.note].join(' ').toLowerCase().includes(t)));if(!terms.length||/全部|所有|目前|優惠|活動/.test(q))matches=active;if(matches.length){addMsg('我在目前有效的活動資料中找到：\n\n'+matches.map(a=>`• ${a.name}\n  ${a.offer}\n  期間：${fmt(a.start)}－${fmt(a.end)}`).join('\n\n')+'\n\n提醒：實際優惠仍請以正式公告及主管確認為準。','bot')}else{addMsg('目前在有效活動資料中，沒有找到明確符合的內容。可以試著輸入商品名稱（例如「洗髮精」），或請值班經理確認是否有最新公告。','bot')}}
+document.getElementById('overlay').addEventListener('click',e=>{if(e.target.id==='overlay')closeModal()});
+render();
+</script>
+</body>
+</html>
